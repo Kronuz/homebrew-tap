@@ -7,11 +7,6 @@ class Nginx < Formula
   sha256 "9391fb91c3e2ebd040a4e3ac2b2f0893deb6232edc30a8e16fcc9c3fa9d6be85"
   head "https://hg.nginx.org/nginx/", :using => :hg
 
-  bottle do
-    root_url "https://kronuz.io/homebrew-tap"
-    sha256 "5c4a0c54f1bfd5685e5d9272edfc50e8f709e02d80878f0b8dbdd6444960bfb4" => :high_sierra
-  end
-
   option "with-passenger", "Compile with support for Phusion Passenger module"
 
   depends_on "openssl" # don't switch to 1.1 until passenger is switched, too
@@ -218,30 +213,9 @@ class Nginx < Formula
     s
   end
 
-  plist_options :manual => "nginx"
-
-  def plist; <<~EOS
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
-      <dict>
-        <key>Label</key>
-        <string>#{plist_name}</string>
-        <key>RunAtLoad</key>
-        <true/>
-        <key>KeepAlive</key>
-        <false/>
-        <key>ProgramArguments</key>
-        <array>
-            <string>#{opt_bin}/nginx</string>
-            <string>-g</string>
-            <string>daemon off;</string>
-        </array>
-        <key>WorkingDirectory</key>
-        <string>#{HOMEBREW_PREFIX}</string>
-      </dict>
-    </plist>
-  EOS
+  service do
+    run [opt_bin/"nginx", "-g", "daemon off;"]
+    working_dir HOMEBREW_PREFIX
   end
 
   test do

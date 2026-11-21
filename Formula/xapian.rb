@@ -6,12 +6,6 @@ class Xapian < Formula
   sha256 "c5f5bbf311444d623815e38f1da98dcec253cab199beaa73d04c02f5cb2f4a54"
   head "https://github.com/Kronuz/xapian.git"
 
-  bottle do
-    root_url "https://kronuz.io/homebrew-tap"
-    cellar :any
-    sha256 "ecaca1af78af9e0cf3eae44f3a7a5aa2111d8244228886e75c0227c90f51b053" => :mojave
-  end
-
   skip_clean :la
 
   depends_on "pkg-config" => :build
