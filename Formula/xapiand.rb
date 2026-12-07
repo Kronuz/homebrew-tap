@@ -24,8 +24,8 @@ class Xapiand < Formula
 
   bottle do
     root_url "https://github.com/Kronuz/Xapiand/releases/download/v1.0.0-alpha.11"
-    sha256 arm64_tahoe:   "8d1ba386335722b3a804593b8a0deaa2d753c83df9d007974cce2993ab6a326f"
-    sha256 arm64_sequoia: "eeb0b53a65011467392007e1f60197d1f58e1417051c1ee17ebbdf1283ce1b5a"
+    sha256 arm64_sequoia: "2bfddbe2df29cb63680a7f8649738d017491570b1a2aa488ba3a9ad4485aff9c"
+    sha256 sequoia:       "604ee0fc55be437c203b9649cfc6ae9304cb2fc1104e1e2350be3542f31359be"
   end
 
   depends_on "cmake" => :build
