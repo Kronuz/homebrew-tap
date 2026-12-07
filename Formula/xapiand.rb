@@ -17,15 +17,14 @@
 class Xapiand < Formula
   desc "RESTful search engine"
   homepage "https://github.com/Kronuz/Xapiand"
-  url "https://github.com/Kronuz/Xapiand/archive/refs/tags/v1.0.0-alpha.9.tar.gz"
-  sha256 "2774ab11cdb13a5acf9691fed2714937bff43e9e1ca5b5fc3143f3c0bd88a5cd"
+  url "https://github.com/Kronuz/Xapiand/archive/refs/tags/v1.0.0-alpha.11.tar.gz"
+  sha256 "550c6f1f6050b807bfa9c391ae0b7d4702edfb3265d1cc76555683677f1cba6e"
   license "MIT"
   head "https://github.com/Kronuz/Xapiand.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/Kronuz/Xapiand/releases/download/v1.0.0-alpha.9"
-    sha256 arm64_sequoia: "0ff95e399667ffc96385333ba1e26a8562e6816480a9886579fa05510893e3e7"
-    sha256 arm64_sonoma:  "d08d12a270b6198bd481d58754af518fab5a614fd4f43795eaccdd252bef0f16"
+    root_url "https://github.com/Kronuz/Xapiand/releases/download/v1.0.0-alpha.11"
+    sha256 arm64_sequoia: "eeb0b53a65011467392007e1f60197d1f58e1417051c1ee17ebbdf1283ce1b5a"
   end
 
   depends_on "cmake" => :build
@@ -33,6 +32,7 @@ class Xapiand < Formula
   depends_on "pkg-config" => :build
   depends_on "tcl-tk" => :build
   depends_on "icu4c"
+  depends_on "openssl@3"
   depends_on "zstd"
 
   def install
